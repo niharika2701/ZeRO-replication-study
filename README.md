@@ -1,4 +1,4 @@
-# ZeRO Experiment — DS 642
+# ZeRO Experiment — DS 677
 
 Replicates the memory reduction claims from "ZeRO: Memory Optimizations Toward Training
 Trillion Parameter Models" (Rajbhandari et al., 2020) at small scale using GPT-2 Medium
