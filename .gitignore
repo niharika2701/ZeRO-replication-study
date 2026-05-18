@@ -1,0 +1,6 @@
+results/
+logs/
+__pycache__/
+*.out
+*.err
+.cache/

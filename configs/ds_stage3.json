@@ -1,0 +1,64 @@
+{
+  "comment": "ZeRO Stage 3 (Pos+g+p): everything partitioned. Memory reduction = Nd times (linear with GPU count). Communication volume = 1.5x baseline (3*Psi: scatter-reduce gradients + 2x all-gather parameters for fwd+bwd). Includes ZeRO-R: activation checkpointing, constant buffers, memory defragmentation.",
+
+  "fp16": {
+    "enabled": true,
+    "loss_scale": 0,
+    "loss_scale_window": 1000,
+    "hysteresis": 2,
+    "min_loss_scale": 1
+  },
+
+  "zero_optimization": {
+    "stage": 3,
+
+    "allgather_partitions": true,
+    "allgather_bucket_size": 5e8,
+    "overlap_comm": true,
+    "reduce_scatter": true,
+    "reduce_bucket_size": 5e8,
+    "contiguous_gradients": true,
+
+    "stage3_param_persistence_threshold": 1e6,
+    "stage3_max_live_parameters": 1e9,
+    "stage3_max_reuse_distance": 1e9,
+    "stage3_gather_16bit_weights_on_model_save": true,
+
+    "sub_group_size": 1e12,
+
+    "memory_efficient_linear": false
+  },
+
+  "optimizer": {
+    "type": "AdamW",
+    "params": {
+      "lr": 5e-5,
+      "betas": [0.9, 0.999],
+      "eps": 1e-8,
+      "weight_decay": 0.01
+    }
+  },
+
+  "scheduler": {
+    "type": "WarmupLR",
+    "params": {
+      "warmup_min_lr": 0,
+      "warmup_max_lr": 5e-5,
+      "warmup_num_steps": 50
+    }
+  },
+
+  "activation_checkpointing": {
+    "partition_activations": true,
+    "cpu_checkpointing": false,
+    "contiguous_memory_optimization": false,
+    "number_checkpoints": null,
+    "synchronize_checkpoint_boundary": false,
+    "profile": false
+  },
+
+  "gradient_clipping": 1.0,
+  "train_micro_batch_size_per_gpu": 4,
+  "steps_per_print": 50,
+  "wall_clock_breakdown": false
+}
